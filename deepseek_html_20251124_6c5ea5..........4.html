@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common Reproductive Issues Flashcards</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 95vh;
+            max-height: 95vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T50,90 T30,70 T10,50 T30,30 Z" fill="white"/></svg>');
+        }
+        
+        .header h1 {
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .header .subtitle {
+            font-size: clamp(0.8rem, 2.5vw, 1rem);
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .progress {
+            background: #1e3a8a;
+            height: 8px;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .flashcard {
+            padding: clamp(10px, 3vw, 20px);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f8f9fa;
+            overflow-y: auto;
+        }
+        
+        .question-container {
+            display: flex;
+            gap: clamp(10px, 2vw, 15px);
+            align-items: flex-start;
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+        
+        .question-icon {
+            background: #6a11cb;
+            color: white;
+            width: clamp(35px, 8vw, 50px);
+            height: clamp(35px, 8vw, 50px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(106, 17, 203, 0.3);
+        }
+        
+        .question {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            line-height: 1.6;
+            color: #2c3e50;
+            flex-grow: 1;
+            font-weight: 500;
+        }
+        
+        .multiple-select-indicator {
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+            white-space: nowrap;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(6px, 1.5vw, 10px);
+            margin-bottom: clamp(10px, 2vw, 20px);
+            flex: 1;
+        }
+        
+        .option {
+            padding: clamp(10px, 2vw, 14px) clamp(12px, 2.5vw, 18px);
+            border: 2px solid #d6e4ff;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: clamp(8px, 1.5vw, 10px);
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .option:hover {
+            background: #e6f4ff;
+            border-color: #8acfff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .option-letter {
+            background: #e6f4ff;
+            color: #2c3e50;
+            width: clamp(24px, 5vw, 28px);
+            height: clamp(24px, 5vw, 28px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+        }
+        
+        /* CORRECT - ALWAYS GREEN */
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .option.correct .option-letter {
+            background: #28a745;
+            color: white;
+        }
+        
+        /* INCORRECT - ALWAYS RED */
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #dc3545;
+            color: white;
+        }
+        
+        /* Remove the selected class to prevent blue highlighting */
+        
+        .feedback {
+            padding: clamp(12px, 2.5vw, 16px);
+            border-radius: 12px;
+            margin-bottom: clamp(10px, 2vw, 16px);
+            display: none;
+            align-items: center;
+            gap: clamp(8px, 1.5vw, 12px);
+            font-weight: 500;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: clamp(1.2rem, 3vw, 1.4rem);
+            flex-shrink: 0;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: clamp(12px, 2.5vw, 16px) clamp(16px, 3vw, 24px);
+            background: #e6f4ff;
+            border-top: 1px solid #c2e6ff;
+            flex-shrink: 0;
+        }
+        
+        .counter {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .btn {
+            padding: clamp(10px, 2vw, 12px) clamp(15px, 2.5vw, 20px);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1vw, 8px);
+            font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+            white-space: nowrap;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(106, 17, 203, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #8acfff, #2575fc);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(138, 207, 255, 0.3);
+        }
+        
+        .rationale {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 2px solid #ffd43b;
+            border-radius: 12px;
+            padding: clamp(12px, 2.5vw, 16px);
+            margin-top: clamp(8px, 1.5vw, 12px);
+            display: none;
+        }
+        
+        .rationale.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .rationale h4 {
+            color: #856404;
+            margin-bottom: clamp(6px, 1.2vw, 10px);
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1.2vw, 8px);
+            font-size: clamp(0.9rem, 2.2vw, 1.1rem);
+        }
+        
+        .rationale p {
+            color: #856404;
+            line-height: 1.6;
+            font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stats {
+            display: flex;
+            gap: clamp(8px, 1.5vw, 15px);
+            justify-content: center;
+            margin-top: clamp(4px, 1vw, 10px);
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            background: rgba(255,255,255,0.2);
+            padding: clamp(5px, 1vw, 6px) clamp(8px, 1.8vw, 12px);
+            border-radius: 20px;
+            font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+            white-space: nowrap;
+        }
+        
+        /* Cancel selection button */
+        .cancel-selection {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            margin: 0 auto clamp(10px, 2vw, 15px) auto;
+            display: none;
+        }
+        
+        .cancel-selection:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 107, 107, 0.3);
+        }
+        
+        .cancel-selection.show {
+            display: flex;
+        }
+        
+        /* Study mode controls */
+        .study-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .study-btn {
+            padding: 8px 16px;
+            border: 2px solid #6a11cb;
+            background: white;
+            color: #6a11cb;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .study-btn.active {
+            background: #6a11cb;
+            color: white;
+        }
+        
+        .study-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(106, 17, 203, 0.2);
+        }
+        
+        /* Multiple select instructions */
+        .multiple-select-instructions {
+            text-align: center;
+            color: #ff6b6b;
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔬 Common Reproductive Issues</h1>
+            <div class="subtitle">Chapter 4 - 30 Questions | Multiple-Select Enabled</div>
+            <div class="stats">
+                <div class="stat">🎯 30 Questions</div>
+                <div class="stat">📖 Detailed Rationales</div>
+                <div class="stat">🔢 5 Multiple-Answer Questions</div>
+                <div class="stat">↩️ Cancel Wrong Answers</div>
+            </div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="flashcard">
+            <div class="study-controls">
+                <button class="study-btn active" id="allQuestionsBtn" onclick="setStudyMode('all')">All Questions</button>
+                <button class="study-btn" id="multipleSelectBtn" onclick="setStudyMode('multiple')">Multiple-Select Only</button>
+                <button class="study-btn" id="singleSelectBtn" onclick="setStudyMode('single')">Single-Select Only</button>
+                <button class="study-btn" id="incorrectBtn" onclick="setStudyMode('incorrect')">Review Incorrect</button>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-icon">?</div>
+                <div class="question" id="question"></div>
+                <div class="multiple-select-indicator" id="multipleSelectIndicator" style="display: none;">Multiple Answers</div>
+            </div>
+            
+            <div class="multiple-select-instructions" id="multipleSelectInstructions" style="display: none;">
+                💡 Select ALL correct answers - This question has multiple correct options
+            </div>
+            
+            <div class="options" id="options"></div>
+            
+            <!-- Cancel Selection Button - Only shows for wrong answers -->
+            <button class="btn cancel-selection" id="cancelBtn" onclick="cancelSelection()">
+                ↩️ Cancel Selection
+            </button>
+            
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>💡 Rationale:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+                ⬅️ Previous
+            </button>
+            <div class="counter" id="counter">1/30</div>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                Next ➡️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "1. After discussing various methods of contraception with a client and her partner, the nurse determines that the teaching was successful when they identify which contraceptive method as providing protection against sexually transmitted infections (STIs)?",
+                options: [
+                    "oral contraceptives",
+                    "tubal ligation",
+                    "condoms",
+                    "intrauterine system"
+                ],
+                correct: 2,
+                rationale: "Condoms are a barrier method of contraception. In addition to providing a physical barrier for sperm, they also protect against STIs. Oral contraceptives, tubal ligation, and intrauterine systems provide no protection against STIs."
+            },
+            {
+                question: "2. When discussing contraceptive options, the nurse would recommend which option as being the most reliable?",
+                options: [
+                    "coitus interruptus",
+                    "lactational amenorrheal method (LAM)",
+                    "natural family planning",
+                    "intrauterine system"
+                ],
+                correct: 3,
+                rationale: "An intrauterine system is the most reliable method because users have to consciously discontinue using them to become pregnant rather than making a proactive decision to avoid conception. Coitus interruptus, LAM, and natural family planning are behavioral methods of contraception and require active participation of the couple to prevent pregnancy. These behavioral methods must be followed exactly as prescribed."
+            },
+            {
+                question: "3. A client comes to the clinic with abdominal pain. Based on her history the nurse suspects endometriosis. The nurse expects to prepare the client for which evaluatory method to confirm this suspicion?",
+                options: [
+                    "pelvic examination",
+                    "transvaginal ultrasound",
+                    "laparoscopy",
+                    "hysterosalpingogram"
+                ],
+                correct: 2,
+                rationale: "The only certain method of diagnosing endometriosis is by seeing it. Therefore, the nurse would expect to prepare the client for a laparoscopy to confirm the diagnosis. A pelvic examination and transvaginal ultrasound are done to assess for endometriosis but do not confirm its presence. Hysterosalpingography aids in identifying tubal problems resulting in infertility."
+            },
+            {
+                question: "4. The nurse discusses various contraceptive methods with a client and her partner. Which method would the nurse explain as being available only by prescription?",
+                options: [
+                    "condom",
+                    "spermicide",
+                    "diaphragm",
+                    "basal body temperature"
+                ],
+                correct: 2,
+                rationale: "The diaphragm is available only by prescription and must be professionally fitted by a health care provider. Condoms and spermicides are available over the counter. Basal body temperature requires the use of a special thermometer that is available over the counter."
+            },
+            {
+                question: "5. When developing a teaching plan for a couple who are considering contraception options, the nurse would include which statement?",
+                options: [
+                    "\"You should select one that is considered to be 100% effective.\"",
+                    "\"The best one is the one that is the least expensive and most convenient.\"",
+                    "\"A good contraceptive doesn't require a primary care provider's prescription.\"",
+                    "\"The best contraceptive is one that you will use correctly and consistently.\""
+                ],
+                correct: 3,
+                rationale: "For a contraceptive to be most effective, the client must be able to use it correctly and consistently. Even if a method is considered 100% effective, it is not the best choice if the couple does not use it correctly or consistently. Cost is a consideration, but the least expensive method is not necessarily the best choice. The need for a prescription is not relevant to the couple's choice."
+            },
+            {
+                question: "6. Which measure would the nurse include in the teaching plan for a woman to reduce the risk of osteoporosis after menopause?",
+                options: [
+                    "taking vitamin supplements",
+                    "eating high-fiber, high-calorie foods",
+                    "restricting fluid to 1,000 mL daily",
+                    "participating in regular daily exercise"
+                ],
+                correct: 3,
+                rationale: "Measures to reduce osteoporosis after menopause include daily weight-bearing exercise, increasing calcium and vitamin D intake, and avoiding smoking and excessive alcohol intake. General vitamin supplements may be helpful overall, but they are not specific to reducing the risk of osteoporosis. A diet high in calcium and vitamin D, not fiber and calories, would be appropriate. Restricting fluids would have no effect on preventing osteoporosis."
+            },
+            {
+                question: "7. When teaching a group of postmenopausal women about hot flashes and night sweats, the nurse would address which primary cause?",
+                options: [
+                    "poor dietary intake",
+                    "estrogen deficiency",
+                    "active lifestyle",
+                    "changes in vaginal pH"
+                ],
+                correct: 1,
+                rationale: "Hot flashes and night sweats are classic signs of estrogen deficiency. They are unrelated to dietary intake or active lifestyle. Changes in vaginal pH are associated with genitourinary changes of menopause."
+            },
+            {
+                question: "8. A client states that she is to have a test to measure bone mass to help diagnose osteoporosis. The nurse would most likely plan to prepare the client for:",
+                options: [
+                    "DEXA scan.",
+                    "ultrasound.",
+                    "MRI.",
+                    "pelvic X-ray."
+                ],
+                correct: 0,
+                rationale: "Currently, no method exists for directly measuring bone mass. Instead, a bone mass density (BMD) measurement is used. BMD is a two-dimensional measurement of the average content of mineral in a section of bone. The client most likely will be having a DEXA scan, which is a screening test that calculates the mineral content of the bone at the spine and hip. Ultrasound, MRI, and a pelvic X-ray would be of little help in determining bone mass."
+            },
+            {
+                question: "9. The nurse is reviewing the medical records of several clients. Which client would the nurse expect to have an increased risk for developing osteoporosis?",
+                options: [
+                    "a Black woman",
+                    "a woman who plays tennis twice a week",
+                    "a thin woman with small bones",
+                    "a woman who drinks one cup of coffee a day"
+                ],
+                correct: 2,
+                rationale: "A woman with a small frame and thin bones is at a higher risk for osteoporosis. White or Asian women, not Black women, are at higher risk for the condition. A woman who plays tennis twice a week is active and thus would be at low risk for osteoporosis. Women who ingest excessive amounts of caffeine are at increased risk."
+            },
+            {
+                question: "10. Which action would the nurse emphasize when teaching postmenopausal women about ways to reduce the risk of osteoporosis?",
+                options: [
+                    "swimming daily",
+                    "taking vitamin A",
+                    "using hormone replacements",
+                    "taking calcium supplements"
+                ],
+                correct: 3,
+                rationale: "Osteoporosis is a condition in which bone mass declines to such an extent that fractures occur with minimal trauma. Increasing calcium and vitamin D intake is a major preventive measure. Other measures to reduce the risk include engaging in weightbearing exercise such as walking. Swimming, although a beneficial exercise, is not a weightbearing exercise. Taking vitamin A supplements would have no effect on preventing bone loss. Recent studies have shown that the overall health risks associated with hormone replacement therapy exceed the benefits, increasing the woman's risk for heart attacks, strokes, and breast cancer."
+            },
+            {
+                question: "11. Which finding would the nurse expect to find in a client with endometriosis?",
+                options: [
+                    "hot flashes",
+                    "dyspareunia",
+                    "fluid retention",
+                    "fever"
+                ],
+                correct: 1,
+                rationale: "The client with endometriosis is often asymptomatic, but clinical manifestations include pain before and during menstrual periods (dyspareunia), pain during or after sexual intercourse, infertility, depression, fatigue, painful bowel movements, chronic pelvic pain, hypermenorrhea, pelvic adhesions, irregular and more frequent menses, and premenstrual spotting. Hot flashes may be associated with premenstrual syndrome or menopause. Fluid retention is associated with premenstrual syndrome. Fever would suggest an infection."
+            },
+            {
+                question: "12. After the nurse teaches a client about ways to reduce the symptoms of premenstrual syndrome, which client statement indicates a need for additional teaching?",
+                options: [
+                    "\"I will make sure to take my estrogen supplements a week before my period.\"",
+                    "\"I've signed up for an aerobic exercise class three times a week.\"",
+                    "\"I'll cut down on the amount of coffee and colas I drink.\"",
+                    "\"I quit smoking about a month ago, so that should help.\""
+                ],
+                correct: 0,
+                rationale: "Lifestyle changes such as exercising, avoiding caffeine, and smoking cessation are a key component for managing the signs and symptoms of premenstrual syndrome. Estrogen supplements are not used. If medication is necessary, NSAIDs may be used for painful physical symptoms; spironolactone may help with bloating and water retention."
+            },
+            {
+                question: "13. A woman has opted to use the basal body temperature method for contraception. The nurse instructs the client that a rise in basal body temperature indicates which event?",
+                options: [
+                    "onset of menses",
+                    "ovulation",
+                    "pregnancy",
+                    "safe period for intercourse"
+                ],
+                correct: 1,
+                rationale: "Basal body temperatures typically rise within a day or two after ovulation and remain elevated for approximately 2 weeks, at which point bleeding usually begins. Basal body temperature is not a means for determining pregnancy. Having intercourse while the temperature is elevated would increase the risk of pregnancy."
+            },
+            {
+                question: "14. A woman using the cervical mucus ovulation method of fertility awareness reports that her cervical mucus looks like egg whites. The nurse interprets this as which kind of mucus?",
+                options: [
+                    "spinnbarkeit mucus",
+                    "purulent mucus",
+                    "postovulatory mucus",
+                    "normal pre-ovulation mucus"
+                ],
+                correct: 0,
+                rationale: "The client is describing spinnbarkeit mucus, the copious, clear, slippery, smooth, and stretchable mucus that occurs as ovulation approaches. Purulent mucus would be yellow or green and malodorous. Pre-ovulation mucus is clear but not as copious, slippery, and stretchable."
+            },
+            {
+                question: "15. A nurse is preparing a class for a group of women at a family planning clinic about contraceptives. When describing the health benefits of oral contraceptives, which benefits would the nurse include? Select all that apply.",
+                options: [
+                    "protection against pelvic inflammatory disease",
+                    "reduced risk for endometrial cancer",
+                    "decreased risk for depression",
+                    "reduced risk for migraine headaches",
+                    "improvement in acne"
+                ],
+                correct: [0, 1, 4],
+                rationale: "The health benefits of oral contraceptives include protection against pelvic inflammatory disease, a reduced risk for endometrial cancer, and improvement in acne. Oral contraceptives are associated with an increased risk for depression and migraine headaches."
+            },
+            {
+                question: "16. A nurse manager in a family planning clinic is conducting an in-service presentation for the nursing staff on contraception. After teaching the group about the different methods for contraception, the manager determines that the teaching was successful when the group identifies which contraceptive methods as mechanical barrier methods? Select all that apply.",
+                options: [
+                    "condom",
+                    "cervical cap",
+                    "cervical sponge",
+                    "diaphragm",
+                    "vaginal ring"
+                ],
+                correct: [0, 1, 2, 3],
+                rationale: "Barrier methods include the condom, cervical cap, cervical sponge and diaphragm. The vaginal ring is considered a hormonal method of contraception."
+            },
+            {
+                question: "17. After teaching a group of students about premenstrual syndrome, the instructor determines that additional teaching is needed when the group identifies which finding as a prominent assessment finding?",
+                options: [
+                    "bloating",
+                    "tension",
+                    "dysphoria",
+                    "weight loss"
+                ],
+                correct: 3,
+                rationale: "Irritability, fatigue, bloating, tension, and dysphoria are the most prominent and consistently described manifestations of premenstrual syndrome. Weight gain, not weight loss, is associated with this disorder."
+            },
+            {
+                question: "18. A nurse is describing the criteria needed for the diagnosis of premenstrual dysphoric disorder (PMDD). Which would the nurse include as a mandatory requirement for the diagnosis?",
+                options: [
+                    "appetite changes",
+                    "sleep difficulties",
+                    "persistent anger",
+                    "chronic fatigue"
+                ],
+                correct: 2,
+                rationale: "For the diagnosis of PMDD, the woman must exhibit one or more of the following: affective lability such as sadness, tearfulness, or irritability; anxiety and tension; persistent or marked anger or irritability; and depressed mood and feelings of hopelessness. Other symptoms, although not mandatory for the diagnosis, include increased or decreased appetite, sleep difficulties, chronic fatigue, headache, increased or decreased sexual desire, constipation or diarrhea, and breast swelling and tenderness."
+            },
+            {
+                question: "19. When reviewing the medical record of a client diagnosed with endometriosis, the nurse would identify which finding as a risk factor for this woman?",
+                options: [
+                    "low fat in the diet",
+                    "age of 14 years for menarche",
+                    "menstrual cycles of 24 days",
+                    "short menstrual flow"
+                ],
+                correct: 2,
+                rationale: "Risk factors for developing endometriosis include increasing age, family history of endometriosis in a first-degree relative, short menstrual cycle (less than 28 days), long menstrual flow (more than 1 week), high dietary fat consumption, young age at menarche (younger than age 12), and few (one or two) or no pregnancies."
+            },
+            {
+                question: "20. A client who has come to the clinic is diagnosed with endometriosis. What would the nurse expect the primary care provider to prescribe as a first-line treatment?",
+                options: [
+                    "progestins",
+                    "antiestrogens",
+                    "gonadotropin-releasing hormone analogues",
+                    "NSAIDs"
+                ],
+                correct: 3,
+                rationale: "Although progestins, antiestrogens, and gonadotrophin-releasing analogues are used as treatment options for endometriosis, NSAIDS are considered the first-line treatment to reduce pain."
+            },
+            {
+                question: "21. A woman comes to the clinic because she has been unable to conceive. When reviewing the woman's history, the nurse would least likely identify which factor as a possible risk?",
+                options: [
+                    "age of 25 years",
+                    "history of smoking",
+                    "diabetes since age 15 years",
+                    "weight below standard for height and age"
+                ],
+                correct: 0,
+                rationale: "Female risk factors for infertility include increased age older, smoking and alcohol consumption, history of chronic illness such as diabetes, and overweight or underweight, which can disrupt hormonal function."
+            },
+            {
+                question: "22. A couple comes to the clinic for a fertility evaluation. The male partner is to undergo a semen analysis. After teaching the partner about this test, which client statement indicates that the client has understood the instructions?",
+                options: [
+                    "\"I need to bring the specimen to the lab the day after collecting it.\"",
+                    "\"I will place the specimen in a special plastic bag to transport it.\"",
+                    "\"I have to abstain from sexual activity for about 2 to 5 days before the sample.\"",
+                    "\"I will withdraw before I ejaculate during sex to collect the specimen.\""
+                ],
+                correct: 2,
+                rationale: "Semen analysis is the most important indicator of male fertility. The man should abstain from sexual activity for 2 to 5 days before giving the sample. For a semen examination, the man is asked to produce a specimen by ejaculating into a specimen container and delivering it to the laboratory for analysis within 1 hour. When the specimen is brought to the laboratory, it is analyzed for volume, viscosity, number of sperm, sperm viability, motility, and sperm shape."
+            },
+            {
+                question: "23. A nurse is preparing a class for a group of young adult women about emergency contraceptives (ECs). What information would the nurse need to stress to the group? Select all that apply.",
+                options: [
+                    "ECs induce an abortion-like reaction.",
+                    "ECs provide some protection against STIs.",
+                    "ECs are birth control pills in higher, more frequent doses.",
+                    "ECs are not to be used in place of regular birth control.",
+                    "ECs provide little protection for future pregnancies."
+                ],
+                correct: [2, 3, 4],
+                rationale: "Important points to stress concerning ECs are that ECs do not offer any protection against STIs or future pregnancies; they should not be used in place of regular birth control, as they are less effective; they are regular birth control pills given at higher doses and more frequently; and they are contraindicated during pregnancy. Contrary to popular belief, ECs do not induce abortion and are not related to mifepristone or RU-486, the so-called abortion pill approved by the FDA in 2000."
+            },
+            {
+                question: "24. After assessing a woman who has come to the clinic, the nurse suspects that the woman is experiencing abnormal uterine bleeding. Which statement by the client would support the nurse's suspicions?",
+                options: [
+                    "\"I've been having bleeding off and on that's irregular and sometimes heavy.\"",
+                    "\"I get sharp pain in my lower abdomen usually starting soon after my period comes.\"",
+                    "\"I get really irritable and moody about a week before my period.\"",
+                    "\"My periods have been unusually long and heavy lately.\""
+                ],
+                correct: 0,
+                rationale: "Abnormal uterine bleeding is defined as irregular, abnormal bleeding that occurs with no identifiable anatomic pathology. It is frequently associated with anovulatory cycles, which are common for the first year after menarche and later in life as a woman approaches menopause. Pain occurring with menses refers to dysmenorrhea. Although mood swings may be associated with abnormal uterine bleeding, irritability and mood swings are more commonly associated with premenstrual syndrome. Unusually long and heavy periods reflect menorrhagia."
+            },
+            {
+                question: "25. The nurse discusses various contraceptive methods with a client and her partner. After the discussion, the nurse determines that the couple understood the information when they identify which method as being available only with a prescription?",
+                options: [
+                    "cervical cap",
+                    "cervical sponge",
+                    "condom",
+                    "spermicide"
+                ],
+                correct: 0,
+                rationale: "The cervical cap is available only by prescription and must be fitted by a health care provider. The cervical sponge, condom, or spermicide do not require a prescription."
+            },
+            {
+                question: "26. A client is questioning the nurse about the various options for contraception. When explaining the implantable form, the nurse should point out it contains which form of contraception?",
+                options: [
+                    "progestin",
+                    "estrogen and progestin",
+                    "concentrated spermicide",
+                    "concentrated estrogen"
+                ],
+                correct: 0,
+                rationale: "Implantable contraceptives deliver synthetic progestin that act by inhibiting ovulation and thickening cervical mucus so sperm cannot penetrate. Various options that combine estrogen and progestin include the transdermal patch and a vaginal estrogen/progestin (contraceptive) ring. Concentrated spermicide is inserted directly into the vagina. There are no concentrated estrogen products available for contraceptive measures."
+            },
+            {
+                question: "27. The nurse is assessing the laboratory test results of a client with abnormal uterine bleeding (AUB). Which finding should the nurse prioritize?",
+                options: [
+                    "negative pregnancy test",
+                    "hemoglobin level of 10.1 g/dl (101 g/L)",
+                    "prothrombin time of 40 seconds",
+                    "serum cholesterol of 140 mg/dl (3.63 mmol/L)"
+                ],
+                correct: 1,
+                rationale: "A hemoglobin level of 10.1 g/dl (101 g/L) suggests anemia, which might occur secondary to prolonged or heavy menses. A negative pregnancy test, prothrombin time of 40 seconds, and a serum cholesterol level of 140 mg/dl (3.63 mmol/L) are within normal parameters."
+            },
+            {
+                question: "28. A nurse is conducting a class for a group of young adult women interested in contraception. As part of the class, the nurse asks the group about their understanding about contraception and pregnancy. Which statement(s) would cause the nurse to address it as a misconception. Select all that apply.",
+                options: [
+                    "\"If you douche after having sex, you will not get pregnant.\"",
+                    "\"You cannot get pregnant if you have your menstrual period.\"",
+                    "\"Birth control pills will not protect you against sexually transmitted infections.\"",
+                    "\"Pregnancy cannot happen if my male partner pulls out before ejaculating.\"",
+                    "\"I cannot get pregnant if I am breastfeeding.\""
+                ],
+                correct: [0, 1, 3, 4],
+                rationale: "Common misconceptions include the following: Breastfeeding protects against pregnancy; pregnancy can be avoided if the male partner \"pulls out\" before he ejaculates; pregnancy cannot occur during menses; and douching after sex will prevent pregnancy. Taking birth control pills does not protect against sexually transmitted infections, thus the participants are correct in their understanding."
+            },
+            {
+                question: "29. A woman who is using an intrauterine system for contraception comes to the clinic. When assessing the woman, which finding(s) would alert the nurse to a possible complication? Select all that apply.",
+                options: [
+                    "Absence of pain with intercourse",
+                    "String length shorter than on initial visit",
+                    "Reports of abdominal pain",
+                    "Menstrual flow lighter and shorter",
+                    "Oral temperature of 101°F (38.3°C)"
+                ],
+                correct: [1, 2, 4],
+                rationale: "Warnings for potential complications for intrauterine system users include: late period, pregnancy, or abnormal spotting or bleeding; abdominal pain or pain with intercourse; exposure to infection or abnormal vaginal discharge; not feeling well, fever or chills; and a string length that is shorter, longer or missing. Intrauterine systems make monthly periods lighter, shorter, and less painful."
+            },
+            {
+                question: "30. A woman is diagnosed with premenstrual dysphoric disorder. To address the woman's behavioral symptoms, which class of agents would the nurse anticipate needing to be addressed in the woman's teaching plan?",
+                options: [
+                    "Diuretics",
+                    "Nonsterioidal anti-inflammatory drugs (NSAIDs)",
+                    "Selective serotonin reuptake inhibitors (SSRIs)",
+                    "Vitamin supplements"
+                ],
+                correct: 2,
+                rationale: "Although diuretics, NSAIDs, and vitamin supplements may be used as part of the treatment plan for premenstrual dysphoric disorder, SSRIs are commonly prescribed to address the behavioral and mood symptoms of this condition."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let score = 0;
+        let answers = Array(questions.length).fill(null);
+        let incorrectQuestions = [];
+        let studyMode = 'all'; // 'all', 'multiple', 'single', 'incorrect'
+        let filteredQuestions = [...questions];
+
+        function setStudyMode(mode) {
+            studyMode = mode;
+            
+            // Update button states
+            document.querySelectorAll('.study-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(mode + 'Btn').classList.add('active');
+            
+            // Filter questions based on mode
+            switch(mode) {
+                case 'all':
+                    filteredQuestions = [...questions];
+                    break;
+                case 'multiple':
+                    filteredQuestions = questions.filter(q => Array.isArray(q.correct) && q.correct.length > 1);
+                    break;
+                case 'single':
+                    filteredQuestions = questions.filter(q => !Array.isArray(q.correct) || q.correct.length === 1);
+                    break;
+                case 'incorrect':
+                    filteredQuestions = questions.filter((_, index) => incorrectQuestions.includes(index));
+                    if (filteredQuestions.length === 0) {
+                        alert('No incorrect questions to review yet!');
+                        filteredQuestions = [...questions];
+                    }
+                    break;
+            }
+            
+            currentQuestion = 0;
+            loadQuestion();
+        }
+
+        function isMultipleSelectQuestion(question) {
+            return Array.isArray(question.correct) && question.correct.length > 1;
+        }
+
+        function loadQuestion() {
+            if (filteredQuestions.length === 0) {
+                document.getElementById('question').textContent = "No questions available for the selected study mode.";
+                document.getElementById('options').innerHTML = '';
+                document.getElementById('counter').textContent = `0/0`;
+                return;
+            }
+
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            
+            document.getElementById('question').textContent = question.question;
+            document.getElementById('counter').textContent = `${currentQuestion + 1}/${filteredQuestions.length}`;
+            
+            // Update progress bar
+            const progress = ((currentQuestion + 1) / filteredQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            
+            // Show/hide multiple select indicators
+            const isMultiple = isMultipleSelectQuestion(question);
+            document.getElementById('multipleSelectIndicator').style.display = isMultiple ? 'block' : 'none';
+            document.getElementById('multipleSelectInstructions').style.display = isMultiple ? 'block' : 'none';
+            
+            // Load options
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionElement.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Reset feedback and rationale
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').className = 'rationale';
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').textContent = currentQuestion === filteredQuestions.length - 1 ? 'Finish ➡️' : 'Next ➡️';
+            
+            // Check if we have a stored answer for this question
+            const storedAnswer = answers[originalIndex];
+            document.getElementById('nextBtn').disabled = storedAnswer === null || storedAnswer === undefined;
+            
+            // Reset cancel button visibility
+            document.getElementById('cancelBtn').classList.remove('show');
+            
+            // If this question was already answered, show the answer
+            if (storedAnswer !== null && storedAnswer !== undefined) {
+                if (Array.isArray(storedAnswer)) {
+                    // Multiple selection question
+                    storedAnswer.forEach(index => {
+                        selectOption(index, true);
+                    });
+                } else {
+                    // Single selection question
+                    selectOption(storedAnswer, true);
+                }
+            }
+        }
+
+        function selectOption(index, fromMemory = false) {
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            
+            // Check if this is a multiple selection question
+            if (isMultipleSelectQuestion(question)) {
+                // Multiple selection logic
+                if (!fromMemory) {
+                    if (!answers[originalIndex]) {
+                        answers[originalIndex] = [];
+                    }
+                    
+                    const optionIndex = answers[originalIndex].indexOf(index);
+                    if (optionIndex === -1) {
+                        answers[originalIndex].push(index);
+                    } else {
+                        answers[originalIndex].splice(optionIndex, 1);
+                    }
+                }
+                
+                highlightSelectedOptions();
+                showFeedbackForMultiple();
+                
+                // Enable next button if at least one option is selected
+                document.getElementById('nextBtn').disabled = !answers[originalIndex] || answers[originalIndex].length === 0;
+                return;
+            }
+            
+            // Single selection logic
+            if (selectedOption !== null && !fromMemory) return;
+            
+            if (!fromMemory) {
+                selectedOption = index;
+                answers[originalIndex] = index;
+            }
+            
+            highlightSelectedOption(index);
+            showFeedback(index);
+            
+            // Enable next button
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function highlightSelectedOption(index) {
+            const options = document.querySelectorAll('.option');
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            
+            options.forEach((option, i) => {
+                option.classList.remove('correct', 'incorrect');
+                
+                if (i === index) {
+                    // ALWAYS show correct answers in GREEN
+                    if (i === question.correct) {
+                        option.classList.add('correct');
+                        if (!answers[originalIndex]) score++;
+                        document.getElementById('cancelBtn').classList.remove('show');
+                        
+                        // Remove from incorrect questions if it was there
+                        const incorrectIndex = incorrectQuestions.indexOf(originalIndex);
+                        if (incorrectIndex > -1) {
+                            incorrectQuestions.splice(incorrectIndex, 1);
+                        }
+                    } else {
+                        // ALWAYS show incorrect answers in RED
+                        option.classList.add('incorrect');
+                        // Also highlight the correct answer in GREEN
+                        options[question.correct].classList.add('correct');
+                        document.getElementById('cancelBtn').classList.add('show');
+                        
+                        // Add to incorrect questions
+                        if (!incorrectQuestions.includes(originalIndex)) {
+                            incorrectQuestions.push(originalIndex);
+                        }
+                    }
+                }
+            });
+        }
+
+        function highlightSelectedOptions() {
+            const options = document.querySelectorAll('.option');
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            const selectedIndices = answers[originalIndex] || [];
+            
+            // First, highlight ALL correct answers in GREEN
+            question.correct.forEach(correctIndex => {
+                options[correctIndex].classList.add('correct');
+            });
+            
+            // Then, highlight selected options
+            options.forEach((option, i) => {
+                if (selectedIndices.includes(i)) {
+                    // If selected but incorrect, highlight in RED
+                    if (!question.correct.includes(i)) {
+                        option.classList.add('incorrect');
+                    }
+                }
+            });
+            
+            // Check if answer is correct and update score/tracking
+            const allCorrectSelected = question.correct.every(c => selectedIndices.includes(c));
+            const noIncorrectSelected = selectedIndices.every(s => question.correct.includes(s));
+            
+            if (allCorrectSelected && noIncorrectSelected) {
+                if (!answers[originalIndex]) score++;
+                // Remove from incorrect questions
+                const incorrectIndex = incorrectQuestions.indexOf(originalIndex);
+                if (incorrectIndex > -1) {
+                    incorrectQuestions.splice(incorrectIndex, 1);
+                }
+            } else {
+                // Add to incorrect questions
+                if (!incorrectQuestions.includes(originalIndex)) {
+                    incorrectQuestions.push(originalIndex);
+                }
+            }
+        }
+
+        function cancelSelection() {
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            
+            selectedOption = null;
+            answers[originalIndex] = null;
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').classList.remove('show');
+            document.getElementById('cancelBtn').classList.remove('show');
+            document.getElementById('nextBtn').disabled = true;
+        }
+
+        function showFeedback(index) {
+            const question = filteredQuestions[currentQuestion];
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            if (index === question.correct) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! Well done.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                feedbackText.textContent = `Incorrect. The right answer is: ${String.fromCharCode(65 + question.correct)}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = question.rationale;
+            rationale.classList.add('show');
+        }
+
+        function showFeedbackForMultiple() {
+            const question = filteredQuestions[currentQuestion];
+            const originalIndex = questions.indexOf(question);
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            const selectedIndices = answers[originalIndex] || [];
+            const allCorrectSelected = question.correct.every(c => selectedIndices.includes(c));
+            const noIncorrectSelected = selectedIndices.every(s => question.correct.includes(s));
+            
+            if (allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! All right answers selected.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                const correctLetters = question.correct.map(c => String.fromCharCode(65 + c)).join(', ');
+                feedbackText.textContent = `Incorrect. The right answers are: ${correctLetters}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = question.rationale;
+            rationale.classList.add('show');
+        }
+
+        function nextCard() {
+            if (currentQuestion < filteredQuestions.length - 1) {
+                currentQuestion++;
+                selectedOption = null;
+                loadQuestion();
+            } else {
+                const correctCount = questions.reduce((count, question, index) => {
+                    if (answers[index] === null || answers[index] === undefined) return count;
+                    
+                    if (Array.isArray(question.correct)) {
+                        const selected = answers[index] || [];
+                        const allCorrect = question.correct.every(c => selected.includes(c));
+                        const noIncorrect = selected.every(s => question.correct.includes(s));
+                        return allCorrect && noIncorrect ? count + 1 : count;
+                    } else {
+                        return answers[index] === question.correct ? count + 1 : count;
+                    }
+                }, 0);
+                
+                alert(`Quiz completed! Your score: ${correctCount}/${questions.length}\nIncorrect questions: ${incorrectQuestions.length}`);
+                
+                if (studyMode === 'incorrect' && incorrectQuestions.length > 0) {
+                    // Continue with incorrect questions
+                    filteredQuestions = questions.filter((_, index) => incorrectQuestions.includes(index));
+                    currentQuestion = 0;
+                    loadQuestion();
+                } else {
+                    // Reset to all questions
+                    currentQuestion = 0;
+                    selectedOption = null;
+                    score = 0;
+                    answers = Array(questions.length).fill(null);
+                    filteredQuestions = [...questions];
+                    setStudyMode('all');
+                }
+            }
+        }
+
+        function previousCard() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                const question = filteredQuestions[currentQuestion];
+                const originalIndex = questions.indexOf(question);
+                selectedOption = answers[originalIndex];
+                loadQuestion();
+            }
+        }
+
+        // Initialize the app
+        loadQuestion();
+    </script>
+</body>
+</html>
